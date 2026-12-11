@@ -1,5 +1,5 @@
 // Completar con el número comercial real (código de país y área, sin +).
-export const TELEFONO_COMERCIAL = '';
+export const TELEFONO_COMERCIAL = '5493513205268';
 export function enlaceWhatsApp(mensaje, telefono = TELEFONO_COMERCIAL) {
     if (telefono && !/^\d{8,15}$/.test(telefono)) throw new Error('Número inválido');
     return `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
