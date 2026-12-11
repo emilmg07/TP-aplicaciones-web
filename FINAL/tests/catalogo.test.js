@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {cargarProductos,filtrar} from '../js/productos.js';
+import {enlaceWhatsApp} from '../js/pedidos.js';
+const datos = JSON.parse(await readFile(new URL('../data/productos.json',import.meta.url)));
+test('filtro combinado',()=>assert.deepEqual(filtrar(datos,'asad','Lattafa','Oriental').map(p=>p.id),[1]));
+test('sin coincidencias',()=>assert.equal(filtrar(datos,'inexistente').length,0));
+test('carga JSON con fetch simulado',async()=>assert.deepEqual(await cargarProductos(async()=>({ok:true,json:async()=>datos})),datos));
+test('error HTTP',async()=>assert.rejects(cargarProductos(async()=>({ok:false,status:404})),/404/));
+test('enlace WhatsApp codifica mensaje',()=>assert.equal(new URL(enlaceWhatsApp('Hola & perfume')).searchParams.get('text'),'Hola & perfume'));
